@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lentes e Patas - Portfólio de Edição</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #3D5AFE;
+            --secondary-color: #FF4081;
+            --background-soft: #F7F9FC;
+            --text-dark: #1A253C;
+            --text-light: #6A7187;
+            --white: #FFFFFF;
+            --border-color: #E6E9F2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.7;
+            color: var(--text-light);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+        
+        h1, h2, h3 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+        
+        section { padding: 100px 0; }
+
+        .slide-in-left, .slide-in-right {
+            opacity: 0;
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .slide-in-left { transform: translateX(-50px); }
+        .slide-in-right { transform: translateX(50px); }
+        .slide-in-left.visible, .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .btn {
+            display: inline-block; padding: 14px 32px; border-radius: 50px; font-weight: 800;
+            text-decoration: none; transition: all 0.3s ease; text-transform: uppercase;
+            font-size: 14px; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(61, 90, 254, 0.2);
+        }
+        .btn-primary { background-color: var(--primary-color); color: var(--white); }
+        .btn-secondary { background-color: var(--white); color: var(--primary-color); border: 2px solid var(--border-color); box-shadow: none; }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 6px 20px rgba(61, 90, 254, 0.3); }
+        .btn-secondary:hover { border-color: var(--primary-color); }
+
+        /* HEADER corrigido */
+        .header {
+            background: var(--white);
+            padding: 15px 0;
+            position: relative; /* não fica mais fixo */
+            width: 100%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo img {
+            width: 25vw;
+            max-width: 180px;
+            min-width: 120px;
+            height: auto;
+            display: block;
+        }
+        
+        .nav-menu ul { list-style: none; display: flex; }
+        .nav-menu ul li a { padding: 10px 15px; text-decoration: none; color: var(--text-light); font-weight: 800; transition: color 0.3s; }
+        .nav-menu ul li a:hover { color: var(--primary-color); }
+
+        .hero { 
+            background-color: var(--background-soft); 
+            padding-bottom: 120px; 
+            text-align: center; 
+        }
+        .hero h1 { font-size: 52px; margin-bottom: 20px; }
+        .hero p { font-size: 20px; max-width: 700px; margin: 0 auto 40px; }
+        .hero .cta-buttons a { margin: 0 10px; }
+
+        #portfolio, #experimentos { background-color: var(--white); }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 42px; margin-bottom: 15px; }
+        .section-title p { max-width: 600px; margin: auto; font-size: 18px; }
+        
+        .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        
+        .comparison-slider { position: relative; width: 100%; overflow: hidden; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .comparison-slider img { width: 100%; display: block; height: 100%; object-fit: cover; }
+        .comparison-slider .image-before { position: absolute; top: 0; left: 0; width: 50%; height: 100%; object-fit: cover; object-position: left; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        .comparison-slider .slider-handle { position: absolute; top: 0; left: 50%; width: 4px; height: 100%; background-color: var(--white); cursor: ew-resize; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; }
+        .comparison-slider .handle-icon { width: 40px; height: 40px; background-color: var(--white); border-radius: 50%; color: var(--primary-color); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+
+        #services { background-color: var(--background-soft); }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .service-card { padding: 40px 30px; border-radius: 15px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; background-color: var(--white); box-shadow: 0 5px 25px rgba(0,0,0,0.05); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .service-card i { font-size: 32px; color: var(--white); margin-bottom: 20px; width: 60px; height: 60px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+        .service-card:nth-child(1) i { background: var(--primary-color); }
+        .service-card:nth-child(2) i { background: var(--secondary-color); }
+        .service-card:nth-child(3) i { background: #34E89E; }
+        .service-card h3 { margin-bottom: 15px; font-size: 22px; }
+        
+        .special-service { grid-column: 1 / -1; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); color: var(--white); border-radius: 15px; padding: 50px; text-align: center; margin-top: 40px; }
+        .special-service h2, .special-service p { color: var(--white); }
+        .special-service h2 { font-size: 32px; }
+        .contact-links {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+}
+.contact-links .btn {
+    width: 100%;
+}
+@media (min-width: 768px) {
+    .contact-links {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+        .contact-form { max-width: 700px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: none; }
+        .form-group input, .form-group textarea { width: 100%; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); font-family: 'Nunito', sans-serif; }
+        .form-group textarea { resize: vertical; min-height: 150px; }
+        .form-group button { width: 100%; border: none; cursor: pointer; }
+
+        .footer { background-color: var(--text-dark); color: var(--white); padding: 60px 0; text-align: center; }
+        .footer h3 { color: var(--white); }
+        .footer p, .footer a { color: #ccc; text-decoration: none; }
+        .social-icons { margin: 20px 0; }
+        .social-icons a { color: var(--white); font-size: 24px; margin: 0 15px; transition: color 0.3s; }
+        .social-icons a:hover { color: var(--secondary-color); }
+        .footer-links { margin-top: 20px; }
+        .footer-links a { margin: 0 10px; }
+
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 992px) {
+             .portfolio-grid { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            .services-grid { grid-template-columns: 1fr; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="./img/Logo.png" alt="Logo Lentes e Patas">
+            </a>
+            <nav class="nav-menu" role="navigation" aria-label="Menu Principal">
+                <ul>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Transforme suas fotos em memórias eternas</h1>
+                <p>Edição profissional para fotos tradicionais e dos seus pets. Dê vida, cor e emoção a cada clique, com um toque de magia e muito carinho.</p>
+                <div class="cta-buttons">
+                    <a href="#portfolio" class="btn btn-primary">Ver Portfólio</a>
+                    <a href="#contact" class="btn btn-secondary">Solicitar Orçamento</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-title slide-in-left">
+                    <h2>De Simples a Espetacular</h2>
+                    <p>Veja a mágica acontecer. Deslize para comparar o antes e o depois e descubra como podemos realçar a beleza de cada momento.</p>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <div class="comparison-slider slide-in-left">
+                        <img src="./img/sol-depois-foto1.png" alt="Foto editada" class="image-after">
+                        <img src="./img/sol-antes.jpeg" alt="Foto original" class="image-before">
+                        <div class="slider-handle"><div class="handle-icon"><i class="fas fa-arrows-alt-h"></i></div></div>
+                    </div>
+                    
+                    <div class="comparison-slider slide-in-right">
+                        <img src="./img/zeus-depois-foto1.png" alt="Foto editada" class="image-after">
+                        <img src="./img/Zeus-antes.jpeg" alt="Foto original" class="image-before">
+                        <div class="slider-handle"><div class="handle-icon"><i class="fas fa-arrows-alt-h"></i></div></div>
+                    </div>
+
+                    <div class="comparison-slider slide-in-left">
+                        <img src="./img/zaya-depois-foto1.png" alt="Foto editada" class="image-after">
+                        <img src="./img/zaya-antes.jpeg" alt="Foto original" class="image-before">
+                        <div class="slider-handle"><div class="handle-icon"><i class="fas fa-arrows-alt-h"></i></div></div>
+                    </div>
+
+                    <div class="comparison-slider slide-in-right">
+                        <img src="./img/enor-depois-foto1.png" alt="Foto editada" class="image-after">
+                        <img src="./img/Enor-antes.jpg" alt="Foto original" class="image-before">
+                        <div class="slider-handle"><div class="handle-icon"><i class="fas fa-arrows-alt-h"></i></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <div class="section-title slide-in-left">
+                    <h2>Nossos Serviços de Edição</h2>
+                    <p>Cada foto tem uma história. Nossa missão é contá-la da forma mais bonita possível, com técnica, sensibilidade e atenção a cada detalhe.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card slide-in-right">
+                        <i class="fas fa-palette"></i>
+                        <h3>Correção de Cor e Luz</h3>
+                        <p>Ajustamos brilho, contraste e cores para que suas fotos fiquem vibrantes e naturais.</p>
+                    </div>
+                    <div class="service-card slide-in-right" style="transition-delay: 0.2s;">
+                        <i class="fas fa-eraser"></i>
+                        <h3>Remoção de Objetos</h3>
+                        <p>Tiramos distrações indesejadas do fundo, garantindo que o foco esteja no que importa.</p>
+                    </div>
+                    <div class="service-card slide-in-right" style="transition-delay: 0.4s;">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        <h3>Efeitos e Retoques</h3>
+                        <p>Aplicamos efeitos e retoques sutis para realçar a beleza e criar uma atmosfera única.</p>
+                    </div>
+                    <div class="special-service slide-in-left">
+                        <h2><i class="fas fa-paw"></i> Edição Especializada para Pets</h2>
+                        <p>Realçamos o brilho no olhar, a textura dos pelos e a personalidade única do seu melhor amigo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="contact">
+    <div class="container">
+        <div class="section-title slide-in-left">
+            <h2>Vamos dar vida às suas fotos?</h2>
+            <p>Envie uma mensagem e conte-nos sobre suas fotos. Estamos ansiosos para criar algo incrível juntos!</p>
+        </div>
+        <div class="contact-links slide-in-right">
+            <a href="https://wa.me/5561992446416" class="btn btn-primary" target="_blank">
+                <i class="fab fa-whatsapp"></i> Fale pelo WhatsApp
+            </a>
+            <a href="https://www.instagram.com/william.aguiar1" class="btn btn-secondary" target="_blank">
+                <i class="fab fa-instagram"></i> Veja no Instagram
+            </a>
+            <a href="https://www.tiktok.com/@williamaguiar828" class="btn btn-secondary" target="_blank">
+                <i class="fab fa-tiktok"></i> Siga no TikTok
+            </a>
+        </div>
+    </div>
+</section>
+    </main>
+    
+   <footer class="footer">
+    <div class="container">
+        <h3>Lentes e Patas</h3>
+        <p>Transformando cliques em memórias inesquecíveis.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/william.aguiar1" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5561992446416" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@williamaguiar828" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p><strong></strong> | <strong></strong></p>
+        <div class="footer-links">
+            <a href="#">Política de Privacidade</a> | <a href="#">Termos de Serviço</a>
+        </div>
+        <p>&copy; 2025 Lentes e Patas. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+    <a href="https://wa.me/556199244616" class="whatsapp-float" target="_blank" aria-label="Fale Conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function initComparisonSlider(element) {
+                let isDragging = false;
+                const slider = element.querySelector('.slider-handle');
+                const beforeImage = element.querySelector('.image-before');
+                
+                const startDrag = () => { isDragging = true; };
+                const stopDrag = () => { isDragging = false; };
+                
+                const doDrag = (e) => {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const rect = element.getBoundingClientRect();
+                    let offsetX = clientX - rect.left;
+                    let percentage = (offsetX / rect.width) * 100;
+                    if (percentage < 0) percentage = 0;
+                    if (percentage > 100) percentage = 100;
+                    slider.style.left = `${percentage}%`;
+                    beforeImage.style.width = `${percentage}%`;
+                };
+
+                slider.addEventListener('mousedown', startDrag);
+                slider.addEventListener('touchstart', startDrag, { passive: false });
+                document.addEventListener('mouseup', stopDrag);
+                document.addEventListener('touchend', stopDrag);
+                document.addEventListener('mousemove', doDrag);
+                document.addEventListener('touchmove', doDrag, { passive: false });
+            }
+            document.querySelectorAll('.comparison-slider').forEach(initComparisonSlider);
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            const elementsToAnimate = document.querySelectorAll('.slide-in-left, .slide-in-right');
+            elementsToAnimate.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
